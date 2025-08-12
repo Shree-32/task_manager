@@ -1,0 +1,18 @@
+<div class="container mt-5" style="max-width: 600px;">
+  <h1 class="mb-4 text-center">Task Manager</h1>
+
+  <%= turbo_frame_tag "new_task" do %>
+    <%= form_with(model: @task, local: false, class: "d-flex gap-2 mb-4") do |form| %>
+      <%= form.text_field :title, placeholder: "Enter task", class: "form-control" %>
+      <%= form.submit "Add Task", class: "btn btn-success" %>
+    <% end %>
+  <% end %>
+
+  <hr>
+
+  <%= turbo_frame_tag "tasks" do %>
+    <div class="list-group">
+      <%= render @tasks %>
+    </div>
+  <% end %>
+</div>

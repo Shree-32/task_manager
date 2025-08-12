@@ -1,0 +1,6 @@
+<%= turbo_frame_tag "new_task" do %>
+  <%= form_with(model: task, local: false, class: "d-flex gap-2 mb-3") do |form| %>
+    <%= form.text_field :title, placeholder: "Enter task", class: "form-control" %>
+    <%= form.submit "Add Task", class: "btn btn-primary" %>
+  <% end %>
+<% end %>
